@@ -57,6 +57,10 @@ const Config: Record<string, string> = {
     globalConfig.BW_GOOGLE_ANDROID_CLIENT_ID ||
     viteEnv.BW_GOOGLE_ANDROID_CLIENT_ID ||
     '',
+  BW_GOOGLE_IOS_CLIENT_ID:
+    globalConfig.BW_GOOGLE_IOS_CLIENT_ID ||
+    viteEnv.BW_GOOGLE_IOS_CLIENT_ID ||
+    '',
   BW_GOOGLE_WEB_CLIENT_ID:
     globalConfig.BW_GOOGLE_WEB_CLIENT_ID ||
     viteEnv.BW_GOOGLE_WEB_CLIENT_ID ||

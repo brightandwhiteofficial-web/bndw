@@ -56,6 +56,10 @@ export const GOOGLE_ANDROID_CLIENT_ID =
   Config.BW_GOOGLE_ANDROID_CLIENT_ID?.trim() ||
   '281699396330-h6olfr41hscfs01nrepsv1k7vbgnna4l.apps.googleusercontent.com';
 
+export const GOOGLE_IOS_CLIENT_ID =
+  Config.BW_GOOGLE_IOS_CLIENT_ID?.trim() ||
+  '385529980573-g7o3ji2jav46r7igojmq42537c6is1vp.apps.googleusercontent.com';
+
 export const GOOGLE_WEB_CLIENT_ID =
   Config.BW_GOOGLE_WEB_CLIENT_ID?.trim() ||
   Config.EXPO_PUBLIC_BW_GOOGLE_WEB_CLIENT_ID?.trim() ||

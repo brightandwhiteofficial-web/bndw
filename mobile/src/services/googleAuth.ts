@@ -8,6 +8,7 @@ import {
 } from '@react-native-google-signin/google-signin';
 import {
   GOOGLE_ANDROID_CLIENT_ID,
+  GOOGLE_IOS_CLIENT_ID,
   GOOGLE_WEB_CLIENT_ID,
 } from '../config/environment';
 import {signInWithGoogleIdToken} from './authApi';
@@ -51,12 +52,13 @@ async function createWebNoncePair(): Promise<{
 export function getGoogleClientConfig() {
   return {
     androidClientId: GOOGLE_ANDROID_CLIENT_ID,
+    iosClientId: GOOGLE_IOS_CLIENT_ID,
     webClientId: GOOGLE_WEB_CLIENT_ID,
   };
 }
 
 export function ensureGoogleSignInConfigured(overrideWebClientId?: string): string {
-  const {androidClientId, webClientId: envWebClientId} = getGoogleClientConfig();
+  const {androidClientId, iosClientId, webClientId: envWebClientId} = getGoogleClientConfig();
   const webClientId = (overrideWebClientId || envWebClientId || cachedRemoteWebClientId || '').trim();
   if (!webClientId) {
     throw new Error(
@@ -71,6 +73,7 @@ export function ensureGoogleSignInConfigured(overrideWebClientId?: string): stri
   if (Platform.OS !== 'web' && configuredNativeClientId !== webClientId) {
     GoogleSignin.configure({
       webClientId,
+      ...(Platform.OS === 'ios' && iosClientId ? {iosClientId} : {}),
       offlineAccess: false,
       scopes: ['email', 'profile'],
     });
